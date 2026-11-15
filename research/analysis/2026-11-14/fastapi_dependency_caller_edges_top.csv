@@ -1,0 +1,13 @@
+caller,callee,file,observed_call_occurrences_across_8_snapshots
+solve_dependencies,request_params_to_args,./fastapi/dependencies/utils.py,32
+request_params_to_args,_validate_value_with_model_field,./fastapi/dependencies/utils.py,16
+request_body_to_args,_validate_value_with_model_field,./fastapi/dependencies/utils.py,16
+app,solve_dependencies,./fastapi/routing.py,16
+__init__,get_dependant,./fastapi/routing.py,16
+__init__,get_parameterless_sub_dependant,./fastapi/routing.py,16
+get_parameterless_sub_dependant,get_dependant,./fastapi/dependencies/utils.py,8
+get_dependant,analyze_param,./fastapi/dependencies/utils.py,8
+get_dependant,get_dependant,./fastapi/dependencies/utils.py,8
+solve_dependencies,get_dependant,./fastapi/dependencies/utils.py,8
+solve_dependencies,solve_dependencies,./fastapi/dependencies/utils.py,8
+request_body_to_args,_extract_form_body,./fastapi/dependencies/utils.py,8

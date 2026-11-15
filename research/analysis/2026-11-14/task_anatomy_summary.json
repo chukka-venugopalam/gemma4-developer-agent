@@ -1,0 +1,65 @@
+{
+  "analysis_date": "2026-11-13",
+  "source": "User-run Kaggle analysis of the official competition tasks.jsonl and reference patches; outputs supplied in this conversation.",
+  "total_tasks": 129,
+  "repositories": {
+    "fastapi/fastapi": 67,
+    "Textualize/rich": 48,
+    "psf/requests": 13,
+    "encode/httpx": 1
+  },
+  "single_file_tasks": 91,
+  "multi_file_tasks": 38,
+  "tasks_with_reference_patch": 129,
+  "tasks_with_test_patch_field": 129,
+  "source_patch_new_files": 0,
+  "source_patch_deleted_files": 0,
+  "repository_averages": {
+    "Textualize/rich": {
+      "tasks": 48,
+      "avg_source_files": 1.9,
+      "avg_added_lines": 269.04,
+      "avg_deleted_lines": 18.15,
+      "avg_test_files": 1.19,
+      "median_added_lines": 5.0,
+      "mean_added_lines_without_rich_3930": 15.83
+    },
+    "encode/httpx": {
+      "tasks": 1,
+      "avg_source_files": 7.0,
+      "avg_added_lines": 57.0,
+      "avg_deleted_lines": 22.0,
+      "avg_test_files": 1.0
+    },
+    "fastapi/fastapi": {
+      "tasks": 67,
+      "avg_source_files": 2.46,
+      "avg_added_lines": 72.39,
+      "avg_deleted_lines": 42.46,
+      "avg_test_files": 3.15
+    },
+    "psf/requests": {
+      "tasks": 13,
+      "avg_source_files": 1.15,
+      "avg_added_lines": 4.62,
+      "avg_deleted_lines": 2.23,
+      "avg_test_files": 1.0
+    }
+  },
+  "outlier": {
+    "instance_id": "rich_3930",
+    "source_files": 26,
+    "added_lines": 12170,
+    "deleted_lines": 544,
+    "note": "A generated Unicode data change; strongly inflates Rich's mean patch size."
+  },
+  "shared_source_files": {
+    "unique_modified_files": 138,
+    "files_modified_by_multiple_tasks": 38
+  },
+  "notes": [
+    "The 129 test_patch fields being present does not mean the agent should edit tests; they are reference evaluation patches.",
+    "These statistics describe reference task patches, not Gemma-generated patches or Gemma failure rates.",
+    "The task inventory includes 38 multi-file tasks; file counts overlap with shared-file counts because tasks can modify multiple files."
+  ]
+}

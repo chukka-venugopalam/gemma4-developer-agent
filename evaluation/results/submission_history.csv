@@ -7,3 +7,10 @@ observed_on,relative_label,submission_ref,status,public_score,archive_sha256,not
 2026-10-07,2d ago in screenshot,unknown,Succeeded,0.06,unknown,unknown,Screenshot 2026-10-07 210034.png (historical observation),Exact uploaded ZIP not mapped.
 2026-10-07,3d ago in screenshot,unknown,Succeeded,0.06,unknown,unknown,Screenshot 2026-10-07 210034.png (historical observation),Exact uploaded ZIP not mapped.
 2026-10-07,4d ago in screenshot,unknown,Succeeded,0.00,unknown,unknown,Screenshot 2026-10-07 210034.png (historical observation),Exact uploaded ZIP not mapped.
+2026-11-14,1d,2026-11-14-row-1,Succeeded,0.13,,unknown,research/evidence/screenshots/2026-11/2026-11-14-submissions.png,Newest visible row; NT02 chronology only; hash not proven.
+2026-11-14,2d,2026-11-14-row-2,Succeeded,0.13,,unknown,research/evidence/screenshots/2026-11/2026-11-14-submissions.png,Second 0.13 row; NT01 chronology only; hash not proven.
+2026-11-14,3d,2026-11-14-row-3,Succeeded,0.17,,unknown,research/evidence/screenshots/2026-11/2026-11-14-submissions.png,Visible score; candidate unknown.
+2026-11-14,4d,2026-11-14-row-4,Succeeded,0.12,,unknown,research/evidence/screenshots/2026-11/2026-11-14-submissions.png,Visible score; candidate unknown.
+2026-11-14,5d,2026-11-14-row-5,Succeeded,0.15,4e1f0f10af06f3253da571cd2af90cae681a15ae5629c73b2ad5092391378d08,unknown,research/evidence/screenshots/2026-11/2026-11-14-submissions.png,Separate score archive exact-hash matches B2.
+2026-11-14,6d,2026-11-14-row-6,Succeeded,0.12,42c9e301ad05b8c06aaf93eb17872302f2fbba4b8bcc888c4182d9f0fc493003,unknown,research/evidence/screenshots/2026-11/2026-11-14-submissions.png,Separate score archive exact-hash matches I02.
+2026-11-14,7d,2026-11-14-row-7,Succeeded,0.18,,unknown,research/evidence/screenshots/2026-11/2026-11-14-submissions.png,Visible score; candidate unknown.

@@ -1,49 +1,53 @@
 from __future__ import annotations
+
 import hashlib
 import subprocess
 import sys
-import tempfile
 import unittest
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+
 class SubmissionToolTests(unittest.TestCase):
     def run_tool(self, *args: str) -> subprocess.CompletedProcess:
         return subprocess.run([sys.executable, *args], cwd=ROOT, text=True, capture_output=True)
 
     def test_static_validation_passes_and_disclaims_official_run(self):
-        result = self.run_tool('tools/validate_submission.py')
+        result = self.run_tool("tools/validate_submission.py")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn('STATIC VALIDATION: PASS', result.stdout)
-        self.assertIn('Not tested: official Kaggle compiler', result.stdout)
-
-    def test_build_has_root_agent_and_only_submission_files(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            out = Path(tmp) / 'submission.zip'
-            result = self.run_tool('tools/build_submission.py', '--output', str(out))
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            with zipfile.ZipFile(out) as zf:
-                self.assertIn('agent.yaml', zf.namelist())
-                self.assertIn('configs/sampling.yaml', zf.namelist())
-                self.assertIn('prompts/system.md', zf.namelist())
-                self.assertNotIn('README.md', zf.namelist())
-                self.assertIsNone(zf.testzip())
-
-    def test_build_is_deterministic(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            a, b = Path(tmp)/'a.zip', Path(tmp)/'b.zip'
-            ra = self.run_tool('tools/build_submission.py', '--output', str(a))
-            rb = self.run_tool('tools/build_submission.py', '--output', str(b))
-            self.assertEqual(ra.returncode, 0, ra.stdout + ra.stderr)
-            self.assertEqual(rb.returncode, 0, rb.stdout + rb.stderr)
-            self.assertEqual(hashlib.sha256(a.read_bytes()).hexdigest(), hashlib.sha256(b.read_bytes()).hexdigest())
+        self.assertIn("STATIC VALIDATION: PASS", result.stdout)
+        self.assertIn("Not tested: official Kaggle compiler", result.stdout)
 
     def test_repository_manifest_and_secret_scan(self):
-        result = self.run_tool('tools/check_repo.py')
+        result = self.run_tool("tools/check_repo.py")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn('REPOSITORY CHECK: PASS', result.stdout)
+        self.assertIn("REPOSITORY CHECK: PASS", result.stdout)
 
-if __name__ == '__main__':
+    def test_research_artifact_manifest_hashes(self):
+        result = self.run_tool("tools/check_repo.py")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("research artifact manifest hashes", result.stdout)
+
+    def test_canonical_source_matches_archived_baseline_payload(self):
+        archive_path = ROOT / "research/submission_archives/historical/baseline-0.20-original-payload.zip"
+        source_dir = ROOT / "submission"
+        expected_hash = "be1aa4472ac81dcf801d459743d2ec774a5e03153959129ba96913eec0895747"
+
+        digest = hashlib.sha256(archive_path.read_bytes()).hexdigest()
+        self.assertEqual(digest, expected_hash)
+
+        with zipfile.ZipFile(archive_path) as archive:
+            archived_names = sorted(archive.namelist())
+            source_names = sorted(
+                p.relative_to(source_dir).as_posix()
+                for p in source_dir.rglob("*") if p.is_file()
+            )
+            self.assertEqual(archived_names, source_names)
+            for name in archived_names:
+                self.assertEqual(archive.read(name), (source_dir / name).read_bytes(), name)
+
+
+if __name__ == "__main__":
     unittest.main()

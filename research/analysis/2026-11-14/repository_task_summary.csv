@@ -1,0 +1,5 @@
+repo,tasks,avg_source_files,avg_added_lines,avg_deleted_lines,avg_test_files,median_added_lines,mean_added_lines_without_rich_3930
+Textualize/rich,48,1.9,269.04,18.15,1.19,5.0,15.83
+encode/httpx,1,7.0,57.0,22.0,1.0,,
+fastapi/fastapi,67,2.46,72.39,42.46,3.15,,
+psf/requests,13,1.15,4.62,2.23,1.0,,

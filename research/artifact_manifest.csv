@@ -1,5 +1,5 @@
 date,kind,title,path,sha256,bytes,status,notes
-2026-10-23,other,README.md,research/README.md,6dc2a50491cd77e09a957eb1d4064bd39129109dae0d738489bbb4992590b4c0,146,archived; interpret with source report,
+2026-10-23,other,README.md,research/README.md,af4c5fbd047ecef0d57c5a9d0bb4821e6fb13fcba329faada462d465762771dc,694,archived; interpret with source report,
 2026-10-23,other,.gitkeep,research/baselines/.gitkeep,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,0,archived; interpret with source report,
 2026-10-23,bundle,README.md,research/bundles/README.md,f87af900b345bc0b74ad00b53b5e5154493b428e425dc2ef90a7fe61f28083cc,341,archived; interpret with source report,
 2026-10-23,bundle,gemma-research2-next-original.zip,research/bundles/gemma-research2-next-original.zip,1209f19b1e2bc6025ec51d11ce81933e1b65a00f549fa6ae157faf139bc2e273,4514,archived; interpret with source report,
@@ -34,8 +34,8 @@ date,kind,title,path,sha256,bytes,status,notes
 2026-10-23,prompt,THREE_RESEARCH_TRACKS.txt,research/prompts/THREE_RESEARCH_TRACKS.txt,a6429a00817210c5eab38f5ed4fd7c835a10d0db535cdaba5eae59f6b351fefa,15623,archived; interpret with source report,
 2026-10-23,raw,expected-impact-notes.md,research/raw/expected-impact-notes.md,0e387622f464b27eaa2d65ab478f3ddd2d4754fe2f8e0a26c792b15d34acac46,1333,archived; interpret with source report,
 2026-10-23,raw,handoff-notes-2026-10-05.md,research/raw/handoff-notes-2026-10-05.md,3fb2c27047daae9ca91cb703d11f52df61797b9f42f23318709e191c284fe654,33469,archived; interpret with source report,
-2026-10-23,raw,harness-discovery-primary.txt,research/raw/harness-discovery-primary.txt,847b26468f6884669f368fe7a847e2f4032676bae4df025fd9cb37c400b3ddde,698431,archived; interpret with source report,
-2026-10-23,raw,harness-discovery-secondary.txt,research/raw/harness-discovery-secondary.txt,3d97b530038ad038c2ce16aa5e121ce285cd3663d70fa91f16753ce098c34a91,981661,archived; interpret with source report,
+2026-10-23,raw,harness-discovery-primary.txt,research/raw/harness-discovery-primary.txt,a8b30891c3e4d01359a9b31dd09743ccd307937184dee7ae0d53d7434101a434,691522,archived; interpret with source report,
+2026-10-23,raw,harness-discovery-secondary.txt,research/raw/harness-discovery-secondary.txt,f1ea1644d51d4d15edaee31ac74dcd6a1f7b9193b3f1207187b509413b751146,952860,archived; interpret with source report,
 2026-10-23,raw,prompt1-output-original.zip,research/raw/prompt1-output-original.zip,8a14bc8f75f69a95097867fba3db9cbf2fda81341ab9da1e93d4f625de90c10c,31485,archived; interpret with source report,
 2026-10-23,raw,prompt6-output-original.zip,research/raw/prompt6-output-original.zip,80ed6503de911fcbfce63bbc256863f18fb1572a41021c7401731e4cbbf0e34e,69235,archived; interpret with source report,
 2026-10-23,raw,submission-budget-aware-v2-as-uploaded.zip,research/raw/submission-budget-aware-v2-as-uploaded.zip,093531a857497faa04e15b618b708c0459ad813e9783df39a38654a3d70705e8,3675,archived; interpret with source report,
@@ -57,3 +57,15 @@ date,kind,title,path,sha256,bytes,status,notes
 2026-10-23,prompt,system.md,research/submission/prompts/system.md,45b3de8910fe1c1dd55a68a5f654eed44bc268d57d8886fb74f3538190ba5743,8241,archived; interpret with source report,
 2026-10-23,other,submission.zip,research/submission.zip,d2337f38b79d104125d8ea5f940ce58e0c8e726e470bbc97f6ea925cd24226a8,4923,archived; interpret with source report,
 2026-10-23,other,.gitkeep,research/verification/.gitkeep,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,0,archived; interpret with source report,
+2026-11-14,report,Latest repository update,docs/2026-11-14-latest-repository-update.md,1835d8cee4182eb91af795cfc51b70b72c2e2833a730ca7d6148da39572d4349,8513,current,"updated; includes score, corpus, call-graph and runtime findings"
+2026-11-14,report,FastAPI dependency pipeline analysis,docs/DEPENDENCY_PIPELINE_ANALYSIS.md,4cc991fa5376a2813845f981e8e83eb8d9c09f5a68c3d1acffdd7be6604ffb1d,3222,current,reference-patch and snapshot analysis; not Gemma failure traces
+2026-11-14,analysis,Task anatomy summary,research/analysis/2026-11-14/task_anatomy_summary.json,f4274f46be0c5a204a9b1b0ba406d8505614c9fea934d269176afd01908b5e53,2054,current,user-run analysis of 129 reference task patches
+2026-11-14,analysis,Multi-file task inventory,research/analysis/2026-11-14/multifile_task_inventory.csv,a12f1dfee709f551d3e88555bfe50d43a605fcbbd123197118eb83e5ab7f5de9,11005,current,38 tasks; repository distribution and problem summaries
+2026-11-14,analysis,Shared source file map,research/analysis/2026-11-14/shared_file_map.csv,bda377417d91f5f4261fbac9154482766faa89a8aa4cc93e6668cae0b32312d9,3726,current,37 recovered named rows; one of 38 reported paths remains unrecovered
+2026-11-14,analysis,FastAPI dependency symbol frequency,research/analysis/2026-11-14/fastapi_dependency_symbol_frequency.csv,2403f96875bb2f3679c82d21094a1e86c6be20648cf62c0eaf4df0d1eb84d773,1553,current,AST hunk overlap counts from reference patches
+2026-11-14,analysis,FastAPI dependency task symbols,research/analysis/2026-11-14/fastapi_dependency_task_symbols.csv,4c84ed514d84f25fcf20fe2e9478de48f7f2f7fb5b62adb902d0fce33b80fec2,1760,current,27 tasks mapped to overlapping symbols
+2026-11-14,analysis,FastAPI dependency caller edges,research/analysis/2026-11-14/fastapi_dependency_caller_edges_top.csv,732a754c7b4ac471b4be6b9d02194e59c34f8ed0c612371a88db9d197461e86b,897,current,Top 12 aggregate edges from 160 static call sites across eight snapshots
+2026-11-14,notebook,Mission 12 current runtime preflight,notebooks/mission12-current-runtime-preflight/Gemma4_Runtime_Evidence_Gate.ipynb,cd9629edf615bcff47328c8ac485fe6303ca46e4f97c9c13bdab5d92925d3ca4,15818,current,diagnostic only; confirms CLI readiness separately from local model availability
+2026-11-14,evidence,14-November Kaggle submissions screenshot,research/evidence/screenshots/2026-11/2026-11-14-submissions.png,9b61fba3ecb9f5b7d1b1bc8af75535fca7426cf7aebf51a7782d28a84cd42881,222168,current,newest two visible rows 0.13; NT02/NT01 linkage chronological only
+2026-11-14,evidence,13-November runtime CLI screenshot,research/evidence/screenshots/2026-11/2026-11-13-runtime-preflight-cli.png,0e4a6638560224f7e43afa5645d83068644c84d85f9d66cd283b89f5498a2730,264832,current,CLI help succeeded after offline LiteLLM setting
+2026-11-14,evidence,13-November runtime import screenshot,research/evidence/screenshots/2026-11/2026-11-13-runtime-preflight-import.png,b9c92120764ad84071272f2ef34c4226495ff058a68e5a8e0fa0dc04835c1490,254420,current,evaluator import result after offline LiteLLM setting

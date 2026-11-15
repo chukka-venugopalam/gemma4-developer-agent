@@ -1,0 +1,23 @@
+symbol,patch_task_count,symbol_type_or_note
+MODULE_LEVEL_OR_UNRESOLVED,11,unresolved/module-level or AST definition
+get_dependant,8,AST symbol intersecting reference patch hunk
+analyze_param,6,AST symbol intersecting reference patch hunk
+request_params_to_args,5,AST symbol intersecting reference patch hunk
+_extract_form_body,5,AST symbol intersecting reference patch hunk
+_validate_value_with_model_field,3,AST symbol intersecting reference patch hunk
+get_typed_return_annotation,3,AST symbol intersecting reference patch hunk
+get_parameterless_sub_dependant,3,AST symbol intersecting reference patch hunk
+request_body_to_args,2,AST symbol intersecting reference patch hunk
+_get_multidict_value,2,AST symbol intersecting reference patch hunk
+get_body_field,2,AST symbol intersecting reference patch hunk
+get_typed_signature,2,AST symbol intersecting reference patch hunk
+solve_dependencies,2,AST symbol intersecting reference patch hunk
+_get_flat_fields_from_params,1,AST symbol intersecting reference patch hunk
+_should_embed_body_fields,1,AST symbol intersecting reference patch hunk
+is_union_of_base_models,1,AST symbol intersecting reference patch hunk
+get_flat_params,1,AST symbol intersecting reference patch hunk
+get_flat_dependant,1,AST symbol intersecting reference patch hunk
+_solve_generator,1,AST symbol intersecting reference patch hunk
+SolvedDependency,1,AST symbol intersecting reference patch hunk
+is_async_gen_callable,1,AST symbol intersecting reference patch hunk
+get_typed_annotation,1,AST symbol intersecting reference patch hunk

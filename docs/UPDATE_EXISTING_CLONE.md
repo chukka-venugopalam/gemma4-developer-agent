@@ -1,42 +1,39 @@
-# Updating an existing clone
+# Updating an existing clone — 14 November 2026
 
-This project update was prepared against base commit:
+The current repository package is a full working-tree update prepared from the user-provided repository archive. It preserves the existing `.git` directory and `origin` remote (`https://github.com/chukka-venugopalam/gemma4-developer-agent.git`). It does not push or commit on your behalf.
 
-`bfc6343a786cf095282227636f1f93f7f9672ef8`
+## Apply the update
 
-The included binary Git patch updates the existing repository without replacing its `.git` directory.
+1. Back up your current local working tree.
+2. Extract the updated repository ZIP into a new folder first; do not overwrite an active working tree until you inspect it.
+3. Confirm that `.git/config` still points to your intended GitHub repository.
+4. Review `git status --short` and `git diff --stat`.
+5. Run the checks below.
+6. Commit and push only after reviewing the diff.
 
-## Before applying
-
-1. Save any local work and inspect `git status --short`.
-2. Check `git rev-parse HEAD`. Apply this patch only if the current base is the commit above, or inspect/rebase the diff manually if the branch has moved.
-3. Keep a backup of any locally edited files.
-
-## Apply on Windows PowerShell
-
-```powershell
-git status --short
-git rev-parse HEAD
-git apply --check C:\path\to\gemma4-developer-agent-update-2026-10-23.patch
-git apply --binary C:\path\to\gemma4-developer-agent-update-2026-10-23.patch
-python -m pip install -r requirements-dev.txt
+```bash
 python tools/validate_submission.py
+python tools/build_submission.py --output dist/submission.zip
 python tools/check_repo.py
-python -m unittest discover -s tests -v
+python -m pytest -q
+python -m py_compile tools/*.py tests/*.py
 git diff --check
-git status --short
 ```
 
-Review the changes before committing:
+## Commit and push
 
-```powershell
+```bash
 git add -A
-git commit -m "Add budget-fit candidate and research evidence"
+git commit -m "Update Gemma 4 research, runtime gate and task analysis"
 git push origin main
 ```
 
-The patch does not push anything by itself. If `HEAD` differs from the expected base, use the complete clean-source archive as a reference rather than force-applying the patch.
+If you extract into a fresh directory rather than preserving the `.git` directory, clone the existing remote first and copy the updated working files into that clone. Do not run `git init` over an existing clone.
 
-## Important
+## What is canonical
 
-`submission/` is the human-readable canonical source. The competition ZIP is built into the ignored `dist/submission.zip` directory. Local static checks do not replace the official Kaggle wheelhouse compiler or real Gemma smoke test.
+`submission/` contains only the exact four-file original baseline payload associated with the best observed public score (0.20). All experimental candidates are preserved under `research/` and are not silently promoted.
+
+## Validation boundary
+
+The included checks validate repository integrity, archive hashes, static YAML/payload rules, and analysis scripts. They do not compile with Kaggle's live evaluator, launch Gemma, or predict a hosted leaderboard score. The 13-November runtime report documents why a real local Gemma inference run was blocked.

@@ -1,0 +1,10 @@
+experiment_id,single_change_or_design,archive_sha256,observed_score,evidence_quality_and_notes
+BASE-020,Exact original 0.20 payload replica,be1aa4472ac81dcf801d459743d2ec774a5e03153959129ba96913eec0895747,"Repeated payload observations: 0.15, 0.17, 0.20",Baseline; scores are different hosted runs of same extracted payload.
+B1,max_turns 80->100 and timeout 240->300,8f8ada52d1bb2d866a162bf96abeec81edef712a775463d15d3ff2a994a86823,UNKNOWN,Two factors changed together; not used as a clean single-factor comparison.
+B2,thinking_budget 4096->2048,4e1f0f10af06f3253da571cd2af90cae681a15ae5629c73b2ad5092391378d08,0.15,Uploaded score-0.15.zip has exact same SHA-256.
+I02,max_output_tokens 8192->16384,42c9e301ad05b8c06aaf93eb17872302f2fbba4b8bcc888c4182d9f0fc493003,0.12,Uploaded score-0.12.zip has exact same SHA-256.
+I01,Prompt cleanup: harness-aware submission instructions,268cb50f9d5fc10dea949b36cae6735b9132d0664868e7d4b1c09a465de29c88,UNKNOWN,A second package with identical extracted members had ZIP hash 277d4b31...; no verified score mapping.
+T01,command timeout 240->300 seconds only,e898d8e612775bfc6ff7fb4e30ebaddf034bd691545204404724d118dbd5ae03,UNKNOWN,No exact scored row linked.
+T02,temperature 1.0->0.2 only,80e17f535bc78453c987e2dafe945a0c3ee5d948c02116838a6938ea5bfea2fc,UNKNOWN,Candidate prepared; no exact scored row linked in supplied evidence.
+NT01,Mandatory/expanded navigation trace prompt,66047491c144a406577e1c3c76a98928d01505a68edf675b36de82508d2c319f,0.13 (chronology-inferred),Screenshot after this submission sequence showed 0.13; exact submission ID/hash mapping was not independently visible.
+NT02,"Selective, conditional navigation trace prompt",d2d14de771f15adbd8e7c3b57f239e59a91ef60c2239d43dc7a8fa11681990b9,0.13 (chronology-inferred),Latest screenshot after NT02 sequence showed newest 0.13; no exact Kaggle submission ID/hash linkage.
